@@ -23,6 +23,9 @@ const DATA = {
     panel_ready: "● Tayyor",
     try_scenario_label: "Ssenariyni sinab ko‘ring:",
     watch_video_pill: "18 soniyalik videoni ko‘rish",
+    watch_tg_pill: "Telegram → Excel videosi",
+    video_tab_main: "Jadval & Formula",
+    video_tab_tg: "Telegram → Excel",
     eco_eyebrow: "Nexcel ekotizimidagi barcha imkoniyatlar — hammasi bitta panelda",
     eco_more: "Barcha imkoniyatlarni ko‘rish →",
     bento_title: "Nexcel, siz Excel’da ishlagan har bir joyda",
@@ -141,6 +144,9 @@ const DATA = {
     panel_ready: "● Готов",
     try_scenario_label: "Проверьте сценарий:",
     watch_video_pill: "Смотреть 18-секундное видео",
+    watch_tg_pill: "Видео Telegram → Excel",
+    video_tab_main: "Таблицы и формулы",
+    video_tab_tg: "Telegram → Excel",
     eco_eyebrow: "Все инструменты экосистемы Nexcel в одной боковой панели",
     eco_more: "Смотреть все возможности →",
     bento_title: "Nexcel, везде где вы работаете в Excel",
@@ -323,6 +329,32 @@ const SCENARIOS = {
       ["Kamar Teri", "15", "120 000", "1 800 000"]
     ],
     totalRow: ["TUZATILDI ✓", "106", "—", "16 685 000"]
+  },
+  telegram: {
+    uzLabel: "4. Telegramdan Excelga",
+    ruLabel: "4. Из Telegram в Excel",
+    uzPrompt: "Milana Fotosessiya guruhidan modellarni katakka mos rasmi bilan tushir",
+    ruPrompt: "Перенеси модели из группы Milana с фото в размер ячейки",
+    uzReply: "<strong>✓ Tayyor (2 s):</strong> Telegramdagi 4 ta model kodi va rasmi kataklarga moslab joylandi.",
+    ruReply: "<strong>✓ Готово (2 с):</strong> 4 модели и фото из Telegram подогнаны под ячейки.",
+    formulaBefore: "[Telegram: Milana Fotosessiya]",
+    formulaAfter: "FJ-6025 | V-7400 | 46-56 | 100% cotton",
+    cellBefore: "D2",
+    cellAfter: "A1:E5",
+    headers: ["Model", "Kod", "Razmer", "Mato / Rasm"],
+    beforeRows: [
+      ["FJ-6025", "V-7400", "46-56", "[Katta rasm — qo‘lda kichraytirish]"],
+      ["PJ-1302", "V-7382", "46-56", "[Yuklanmoqda...]"],
+      ["", "", "", ""],
+      ["", "", "", ""]
+    ],
+    afterRows: [
+      ["FJ-6025", "V-7400", "46-56", "100% cotton • Rasm ✓"],
+      ["PJ-1302", "V-7382", "46-56", "100% cotton • Rasm ✓"],
+      ["PJ-1306", "V-7377", "46-56", "100% cotton • Rasm ✓"],
+      ["PJ-1310", "V-7385", "44-52", "100% cotton • Rasm ✓"]
+    ],
+    totalRow: ["JAMI", "4 model", "—", "Katakka moslandi ✓"]
   }
 };
 
@@ -584,6 +616,22 @@ window.selectTopic = (id) => {
   renderTopics();
 };
 
+window.switchVideo = (kind) => {
+  const vid = document.getElementById("demoVideoPlayer");
+  const mainBtn = document.getElementById("videoTabMain");
+  const tgBtn = document.getElementById("videoTabTg");
+  const src = kind === "telegram" ? "assets/nexcel-telegram-demo.mp4" : "assets/nexcel-demo.mp4";
+  if (mainBtn && tgBtn) {
+    mainBtn.classList.toggle("is-active", kind !== "telegram");
+    tgBtn.classList.toggle("is-active", kind === "telegram");
+  }
+  if (vid && !vid.currentSrc.endsWith(src)) {
+    vid.pause();
+    vid.innerHTML = `<source src="${src}" type="video/mp4" />`;
+    vid.load();
+  }
+};
+
 function openModal(id) {
   document.getElementById(id).classList.add("is-open");
 }
@@ -619,7 +667,11 @@ document.querySelectorAll("#mobileDrawer a").forEach((link) => {
 });
 
 document.querySelectorAll(".js-open-video").forEach((btn) => {
-  btn.addEventListener("click", () => openModal("videoModal"));
+  btn.addEventListener("click", () => {
+    const kind = btn.getAttribute("data-video") || "main";
+    window.switchVideo(kind);
+    openModal("videoModal");
+  });
 });
 
 document.querySelectorAll(".js-open-download").forEach((btn) => {
