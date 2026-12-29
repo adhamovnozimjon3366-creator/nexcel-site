@@ -183,10 +183,16 @@
           </div>
         </div>
 
-        <button type="button" class="btn btn--glass watch-film-btn js-open-video">
-          <span>▶</span>
-          <span data-i18n="watch_video_pill">18 soniyalik videoni ko‘rish</span>
-        </button>
+        <div class="watch-video-row">
+          <button type="button" class="btn btn--glass js-open-video" data-video="main">
+            <span>▶</span>
+            <span data-i18n="watch_video_pill">18 soniyalik videoni ko‘rish</span>
+          </button>
+          <button type="button" class="btn btn--glass js-open-video" data-video="telegram">
+            <span>✈</span>
+            <span data-i18n="watch_tg_pill">Telegram → Excel videosi</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -308,11 +314,15 @@
     </div>
   </footer>
 
-  <!-- VIDEO MODAL (Plays real nexcel-demo.mp4) -->
+  <!-- VIDEO MODAL (Plays real nexcel-demo.mp4 & nexcel-telegram-demo.mp4) -->
   <div id="videoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Nexcel video taqdimot">
     <div class="glass-card modal-box modal-box--video">
       <button type="button" class="modal-close js-close-modals" aria-label="Yopish">×</button>
-      <div style="font-size: 15px; font-weight: 600; margin-bottom: 10px;" data-i18n="video_modal_title">Nexcel — Excel ichida 2 soniyada</div>
+      <div style="font-size: 15px; font-weight: 600; margin-bottom: 10px;" data-i18n="video_modal_title">Nexcel — Video taqdimotlar</div>
+      <div class="video-tabs">
+        <button type="button" id="videoTabMain" class="seg-btn is-active" onclick="switchVideo('main')" data-i18n="video_tab_main">Jadval &amp; Formula</button>
+        <button type="button" id="videoTabTg" class="seg-btn" onclick="switchVideo('telegram')" data-i18n="video_tab_tg">Telegram → Excel</button>
+      </div>
       <video id="demoVideoPlayer" class="modal-video" controls playsinline preload="none">
         <source src="assets/nexcel-demo.mp4" type="video/mp4" />
       </video>
