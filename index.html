@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexcel — Excel ichidagi sun’iy intellekt platformasi</title>
+  <meta name="description" content="Excel’da soatlab formula yozmang. O‘zbekcha ayting — Nexcel bevosita Excel ichida bajaradi. Hammaga 100% bepul." />
+  <link rel="icon" type="image/svg+xml" href="assets/nexcel-mark.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="dot-wash dot-wash--tr" aria-hidden="true"></div>
+  <div class="dot-wash dot-wash--bl" aria-hidden="true"></div>
+
+  <!-- Top Translucent Navbar -->
+  <header class="site-header">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <a href="#top" class="brand-link">
+          <img src="assets/nexcel-mark.svg" alt="Nexcel logotipi" />
+          <span>Nexcel</span>
+        </a>
+        <nav class="nav-links" aria-label="Asosiy menyu">
+          <a href="#features" data-i18n="nav_features">Imkoniyatlar</a>
+          <a href="#compare" data-i18n="nav_compare">Taqqoslash</a>
+          <a href="#templates" data-i18n="nav_templates">Shablonlar</a>
+          <a href="#install" data-i18n="nav_install">O‘rnatish</a>
+          <a href="#faq" data-i18n="nav_faq">FAQ</a>
+        </nav>
+      </div>
+
+      <div class="nav-actions">
+        <a id="navTelegramBtn" href="#community" class="btn btn--secondary btn--sm nav-tg-desktop">
+          <span data-i18n="nav_tg">Telegram</span> ↗
+        </a>
+        <button type="button" class="btn btn--primary btn--sm js-open-download">
+          <span data-i18n="nav_download">Bepul yuklash</span> ⬇
+        </button>
+        <button type="button" id="langToggleBtn" class="lang-btn" aria-label="Tilni almashtirish">UZ ▾</button>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Menyuni ochish">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobileDrawer" class="mobile-drawer">
+    <a href="#features" data-i18n="nav_features">Imkoniyatlar</a>
+    <a href="#compare" data-i18n="nav_compare">Taqqoslash</a>
+    <a href="#templates" data-i18n="nav_templates">Shablonlar</a>
+    <a href="#install" data-i18n="nav_install">O‘rnatish</a>
+    <a href="#faq" data-i18n="nav_faq">FAQ</a>
+    <a href="#community" data-i18n="nav_tg">Telegram</a>
+  </div>
+
+  <main id="top">
+    <!-- 1. HERO SECTION -->
+    <section class="hero">
+      <div class="container hero-stack">
+        <div id="heroAnnouncement" class="glass-pill announcement-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span data-i18n="hero_pill">Nexcel 3.7.9 — Hammaga 100% bepul! Endi 15+ shablon va Google Sheets bilan</span>
+          <button type="button" id="closeAnnouncementBtn" class="pill-close" aria-label="Yopish">×</button>
+        </div>
+
+        <h1 class="hero-title" data-i18n-html="hero_h1">
+          Excel’da ishlash uchun<br />sun’iy intellekt platformasi
+        </h1>
+
+        <div class="hero-ctas">
+          <button type="button" class="btn btn--primary js-open-download">
+            <span data-i18n="hero_cta_primary">Windows uchun bepul yuklash</span> ⬇
+          </button>
+          <button type="button" class="btn btn--quiet js-open-video">
+            <span data-i18n="hero_cta_video">Videoni ko‘rish</span> ↗
+          </button>
+        </div>
+
+        <a href="#install" class="glass-pill promo-pill">
+          <span class="promo-badge-x">X</span>
+          <span data-i18n-html="hero_subpill"><strong>Excel 2016–365 va Windows 10/11:</strong> Ro‘yxatdan o‘tish va to‘lovsiz bepul o‘rnating</span>
+          <span class="promo-arrow">→</span>
+        </a>
+
+        <!-- Live Interactive Excel + Nexcel Showcase -->
+        <div class="showcase-wrap">
+          <div class="excel-chrome-bar">
+            <div class="excel-chrome-left">
+              <strong>Excel</strong>
+              <span>• Savdo_hisobot.xlsx</span>
+              <div class="excel-ribbon-tabs">
+                <span class="excel-ribbon-tab--active">Главная</span>
+                <span>Вставка</span>
+                <span>Формулы</span>
+                <span>Данные</span>
+              </div>
+            </div>
+            <div class="nexcel-ribbon-pill">
+              <img src="assets/nexcel-mark.svg" alt="" />
+              <span>Nexcel</span>
+            </div>
+          </div>
+
+          <div class="showcase-split">
+            <div class="showcase-sheet">
+              <div class="sheet-toolbar">
+                <span id="sheetStatusLabel" class="sheet-status"></span>
+                <button type="button" id="toggleSheetModeBtn" class="state-toggle-btn"></button>
+              </div>
+              <div class="formula-bar">
+                <span id="cellRefBadge">D5</span>
+                <span class="formula-fx">fx</span>
+                <span id="formulaBarText"></span>
+              </div>
+              <div class="sheet-table-scroll">
+                <table id="demoExcelTable" class="excel-grid"></table>
+              </div>
+            </div>
+
+            <div class="showcase-panel">
+              <div>
+                <div class="panel-head">
+                  <div class="panel-brand">
+                    <img src="assets/nexcel-mark.svg" alt="" />
+                    <span>Nexcel Paneli</span>
+                  </div>
+                  <span class="panel-ready" data-i18n="panel_ready">● Tayyor</span>
+                </div>
+                <div class="panel-chat" style="margin-top: 12px;">
+                  <div id="demoPromptBubble" class="chat-user"></div>
+                  <div id="demoReplyBubble" class="chat-ai"></div>
+                </div>
+              </div>
+
+              <div>
+                <div style="font-size: 12px; color: var(--nx-ink-muted); margin-bottom: 6px;" data-i18n="try_scenario_label">Ssenariyni sinab ko‘ring:</div>
+                <div id="scenarioPills" class="scenario-pills"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn--glass watch-film-btn js-open-video">
+          <span>▶</span>
+          <span data-i18n="watch_video_pill">18 soniyalik videoni ko‘rish</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. ECOSYSTEM STRIP -->
+    <section class="section reveal">
+      <div class="container">
+        <div class="section-eyebrow" data-i18n="eco_eyebrow">Nexcel ekotizimidagi barcha imkoniyatlar — hammasi bitta panelda</div>
+        <div id="ecoGrid" class="eco-grid"></div>
+        <div class="center-link-row">
+          <a href="#features" class="text-arrow-link" data-i18n="eco_more">Barcha imkoniyatlarni ko‘rish →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ASYMMETRIC BENTO GRID -->
+    <section id="features" class="section reveal">
+      <div class="container">
+        <h2 class="section-title" data-i18n="bento_title">Nexcel, siz Excel’da ishlagan har bir joyda</h2>
+        <div class="bento-grid">
+          <div class="glass-card bento-main">
+            <div class="bento-media-frame">
+              <img src="assets/nexcel-excel-panel.png" alt="Nexcel Excel ichidagi haqiqiy o‘ng panel ko‘rinishi" loading="lazy" />
+            </div>
+            <div class="bento-main-foot">
+              <div>
+                <h3 data-i18n="bento_main_title">Excel ichidagi haqiqiy panel</h3>
+                <p data-i18n="bento_main_desc">Alohida saytga o‘tmasdan, bevosita Excel’ning Главная tasmasidan ochiladi va jadvallarni jonli o‘zgartiradi.</p>
+              </div>
+              <a href="#install" class="text-arrow-link" data-i18n="bento_main_link">O‘rnatish →</a>
+            </div>
+          </div>
+
+          <div id="bentoListCard" class="glass-card bento-list-card"></div>
+        </div>
+
+        <div class="quick-tiles">
+          <a href="#templates" class="glass-card quick-tile">
+            <strong data-i18n="quick_1">15+ Tayyor Oltin shablonlarni ko‘rish</strong>
+            <span>→</span>
+          </a>
+          <a href="#faq" class="glass-card quick-tile">
+            <strong data-i18n="quick_2">Hammaga 100% bepul foydalanish shartlari</strong>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BEFORE / AFTER COMPARISON -->
+    <section id="compare" class="section reveal">
+      <div class="container">
+        <h2 class="section-title" data-i18n="compare_title">Qo‘lda qilish vs Nexcel</h2>
+        <p class="section-sub" data-i18n="compare_sub">Soatlab formula qidirish va xato izlash o‘rniga bitta oddiy buyruq bering</p>
+        <div class="compare-grid">
+          <div class="glass-card compare-card compare-card--bad">
+            <h3 data-i18n="bad_title">✕ Oddiy usulda (15–40 daqiqa)</h3>
+            <ul id="badList"></ul>
+          </div>
+          <div class="glass-card compare-card compare-card--good">
+            <h3 data-i18n="good_title">✓ Nexcel bilan (2–5 soniya)</h3>
+            <ul id="goodList"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 15+ TEMPLATES SHOWCASE -->
+    <section id="templates" class="section reveal">
+      <div class="container">
+        <h2 class="section-title" data-i18n="tpl_title">15+ Oltin shablonlar (Bepul ichida)</h2>
+        <p class="section-sub" data-i18n="tpl_sub">Noldan chizish shart emas — tayyor formulali va bezatilgan jadvallarni bir klikda oching</p>
+        <div class="segmented-wrap">
+          <div id="tplTabs" class="segmented"></div>
+        </div>
+        <div id="tplGrid" class="templates-grid"></div>
+      </div>
+    </section>
+
+    <!-- 6. 3-STEP INSTALLATION -->
+    <section id="install" class="section reveal">
+      <div class="container">
+        <h2 class="section-title" data-i18n="install_title">1 daqiqada o‘rnating va ishlang</h2>
+        <div id="stepsGrid" class="steps-grid"></div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ SECTION -->
+    <section id="faq" class="section reveal">
+      <div class="container">
+        <h2 class="section-title" data-i18n="faq_title">Ko‘p beriladigan savollar</h2>
+        <div id="faqList" class="faq-list"></div>
+      </div>
+    </section>
+
+    <!-- 8. COMMUNITY / NEWSLETTER FRAMELESS BLOCK -->
+    <section id="community" class="section news-section reveal">
+      <div class="container">
+        <h2 class="section-title" data-i18n="news_title">Nexcel yangiliklaridan xabardor bo‘ling</h2>
+        <p class="section-sub" data-i18n="news_sub">Yangi funksiyalar, bepul shablonlar va qisqa video darsliklar birinchi bo‘lib sizga yetib boradi</p>
+        <div id="topicPills" class="topic-pills"></div>
+        <form id="notifyForm" class="pill-form">
+          <input id="notifyInput" type="text" required />
+          <button type="submit" class="btn btn--primary btn--sm" data-i18n="news_btn">Yuborish</button>
+        </form>
+        <div id="notifyFeedback" class="form-feedback"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. GIANT WORDMARK FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div id="footerCols" class="footer-cols"></div>
+      <div class="giant-wordmark">Nexcel</div>
+      <div class="footer-bottom">
+        <span data-i18n="footer_copy">© 2026 Nexcel • Microsoft Excel ichidagi AI yordamchi • Hammaga bepul</span>
+        <span>Telegram • Instagram • YouTube</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- VIDEO MODAL (Plays real nexcel-demo.mp4) -->
+  <div id="videoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Nexcel video taqdimot">
+    <div class="glass-card modal-box modal-box--video">
+      <button type="button" class="modal-close js-close-modals" aria-label="Yopish">×</button>
+      <div style="font-size: 15px; font-weight: 600; margin-bottom: 10px;" data-i18n="video_modal_title">Nexcel — Excel ichida 2 soniyada</div>
+      <video id="demoVideoPlayer" class="modal-video" controls playsinline preload="none">
+        <source src="assets/nexcel-demo.mp4" type="video/mp4" />
+      </video>
+    </div>
+  </div>
+
+  <!-- DOWNLOAD / INSTALL MODAL -->
+  <div id="downloadModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Nexcel yuklab olish">
+    <div class="glass-card modal-box">
+      <button type="button" class="modal-close js-close-modals" aria-label="Yopish">×</button>
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+        <img src="assets/nexcel-mark.svg" alt="" style="width: 28px; height: 28px;" />
+        <div>
+          <div style="font-size: 17px; font-weight: 700;" data-i18n="dl_title">Nexcel v3.7.9 — Windows uchun</div>
+          <div style="font-size: 12.5px; color: var(--nx-excel-accent); font-weight: 600;" data-i18n="dl_free">100% bepul • Windows 10/11 • Excel 2016–365</div>
+        </div>
+      </div>
+      <p id="dlBodyText" style="font-size: 13.5px; color: var(--nx-ink-muted); margin: 0 0 14px;"></p>
+      <ol id="dlStepsList" style="margin: 0 0 18px; padding-left: 18px; font-size: 13.5px; color: var(--nx-ink-subtle); display: flex; flex-direction: column; gap: 6px;"></ol>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <a id="directDownloadBtn" href="#" class="btn btn--primary" style="flex: 1;" data-i18n="dl_cta">ExcelCopilotSetup_3.7.9.exe yuklash</a>
+        <a id="tgChannelBtn" href="#community" class="btn btn--secondary js-close-modals" data-i18n="dl_tg">Telegram kanalga o‘tish</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
