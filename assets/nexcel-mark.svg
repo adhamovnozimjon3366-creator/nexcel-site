@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="nx-green" x1="12%" y1="56%" x2="82%" y2="90%">
+      <stop offset="0%" stop-color="#2E9886"/>
+      <stop offset="28%" stop-color="#40CEA2"/>
+      <stop offset="62%" stop-color="#38C684"/>
+      <stop offset="100%" stop-color="#4ABA92"/>
+    </linearGradient>
+    <linearGradient id="nx-main" x1="18%" y1="22%" x2="88%" y2="78%">
+      <stop offset="0%" stop-color="#4282F5"/>
+      <stop offset="26%" stop-color="#5E6CF2"/>
+      <stop offset="54%" stop-color="#985CEC"/>
+      <stop offset="80%" stop-color="#D86CD6"/>
+      <stop offset="100%" stop-color="#A476D6"/>
+    </linearGradient>
+    <linearGradient id="nx-crease" x1="35%" y1="14%" x2="90%" y2="56%">
+      <stop offset="0%" stop-color="#5260E0"/>
+      <stop offset="45%" stop-color="#8454D6"/>
+      <stop offset="100%" stop-color="#9852BA"/>
+    </linearGradient>
+  </defs>
+  <path d="M 18.56 162.40 C 17.45 87.49, 47.14 14.81, 90.70 15.36 C 139.53 15.91, 165.05 157.41, 202.50 159.07 C 219.15 159.63, 231.64 134.66, 237.18 102.75 C 240.51 170.73, 214.43 240.64, 160.89 240.64 C 109.01 240.64, 91.53 98.59, 58.24 98.04 C 38.82 97.76, 25.22 124.12, 18.56 162.40 Z" fill="url(#nx-green)"/>
+  <path d="M 18.56 162.40 C 17.45 87.49, 47.14 14.81, 90.70 15.36 C 139.53 15.91, 165.05 157.41, 202.50 159.07 C 219.15 159.63, 231.64 134.66, 237.18 102.75 C 239.40 162.40, 214.43 232.32, 165.05 232.32 C 114.56 232.32, 93.47 85.27, 58.24 85.27 C 38.54 85.27, 24.11 117.46, 18.56 162.40 Z" fill="url(#nx-main)"/>
+  <path d="M 79.04 17.02 C 82.93 15.64, 86.81 15.36, 90.70 15.36 C 139.53 15.91, 165.05 157.41, 202.50 159.07 C 219.15 159.63, 231.64 134.66, 237.18 102.75 C 229.97 138.82, 214.99 171.84, 195.01 172.39 C 155.34 172.95, 127.60 38.11, 79.04 17.02 Z" fill="url(#nx-crease)" fill-opacity="0.26"/>
+</svg>
