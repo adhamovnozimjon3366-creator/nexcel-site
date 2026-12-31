@@ -2,8 +2,8 @@ const SITE_CONFIG = {
   version: "3.7.9",
   installerFile: "ExcelCopilotSetup_3.7.9.exe",
   downloadUrl: "https://github.com/adhamovnozimjon3366-creator/excel-ai-copilot-releases/releases/download/v3.7.9/ExcelCopilotSetup_3.7.9.exe",
-  telegramChannelUrl: "https://t.me/nexcel_uz",
-  youtubeUrl: "https://youtube.com",
+  telegramChannelUrl: "https://t.me/nexceluz",
+  youtubeUrl: "https://www.youtube.com/@nexcel_uz",
 };
 
 const DATA = {
@@ -575,12 +575,12 @@ function renderFooter() {
       ? [
           ["Mahsulot", [["#features", "Imkoniyatlar"], ["#templates", "15+ Shablonlar"], ["#install", "O‘rnatish"], ["#faq", "FAQ"]]],
           ["Ssenariylar", [["#top", "Jadval tartiblash"], ["#top", "Chekdan Excelga"], ["#top", "Formula xatolari"], ["#compare", "Qo‘lda vs Nexcel"]]],
-          ["Aloqa", [[SITE_CONFIG.telegramChannelUrl, "Telegram kanal"], ["#community", "Yangiliklar"]]]
+          ["Aloqa", [[SITE_CONFIG.telegramChannelUrl, "Telegram (@nexceluz)"], [SITE_CONFIG.youtubeUrl, "YouTube (@nexcel_uz)"], ["#community", "Yangiliklar"]]]
         ]
       : [
           ["Продукт", [["#features", "Возможности"], ["#templates", "15+ Шаблонов"], ["#install", "Установка"], ["#faq", "FAQ"]]],
           ["Сценарии", [["#top", "Оформление таблиц"], ["#top", "Чеки в Excel"], ["#top", "Поиск ошибок"], ["#compare", "Вручную vs Nexcel"]]],
-          ["Контакты", [[SITE_CONFIG.telegramChannelUrl, "Telegram-канал"], ["#community", "Обновления"]]]
+          ["Контакты", [[SITE_CONFIG.telegramChannelUrl, "Telegram (@nexceluz)"], [SITE_CONFIG.youtubeUrl, "YouTube (@nexcel_uz)"], ["#community", "Обновления"]]]
         ];
 
   document.getElementById("footerCols").innerHTML = cols
